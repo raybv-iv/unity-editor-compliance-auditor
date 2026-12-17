@@ -1,0 +1,12 @@
+{
+  "name": "com.rbviv.build-hygiene-auditor",
+  "version": "2.0.0",
+  "displayName": "RBVIV URP/HDRP Build Hygiene & License Compliance Auditor",
+  "description": "Unity Editor extension auditing uncompressed textures, URP/HDRP shader keyword explosion, missing MonoBehaviour scripts, and third-party license manifests (70% flat net Unity Asset Store tier).",
+  "unity": "2022.3",
+  "author": {
+    "name": "RBVIV Systems",
+    "email": "ops@rbviv-x402.workers.dev",
+    "url": "https://github.com/raybv-iv"
+  }
+}
