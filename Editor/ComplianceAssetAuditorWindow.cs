@@ -28,6 +28,11 @@ namespace RBVIV.UnityComplianceAuditor.Editor
     public sealed class ComplianceAssetAuditorWindow : EditorWindow
     {
         private const int MaxMobileTextureDimension = 2048;
+        private const int FreePreviewAssetLimit = 5;
+        private const string PaidApifyCheckoutUrl = "https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor";
+        private const string PaidX402GatewayUrl = "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev";
+        private const string ComplianceHubUrl = "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html";
+        private string _paidLicenseOrApiKey = string.Empty;
         private int _maxAllowedTextureSize = MaxMobileTextureDimension;
         private bool _enforcePowerOfTwo = true;
         private Vector2 _scrollPos;
@@ -68,6 +73,21 @@ namespace RBVIV.UnityComplianceAuditor.Editor
             }
             EditorGUILayout.EndHorizontal();
 
+            _paidLicenseOrApiKey = EditorGUILayout.PasswordField("Cloud API / x402 Key", _paidLicenseOrApiKey);
+            EditorGUILayout.BeginHorizontal();
+            if (GUILayout.Button("Unlock Batch Cloud API (Apify PPE)"))
+            {
+                Application.OpenURL(PaidApifyCheckoutUrl);
+            }
+            if (GUILayout.Button("x402 USDC Gateway ($0.015)"))
+            {
+                Application.OpenURL(PaidX402GatewayUrl);
+            }
+            if (GUILayout.Button("Agent & EAA Scorecard"))
+            {
+                Application.OpenURL(ComplianceHubUrl);
+            }
+            EditorGUILayout.EndHorizontal();
             EditorGUILayout.HelpBox(_lastExportSummary, MessageType.Info);
 
             _scrollPos = EditorGUILayout.BeginScrollView(_scrollPos);
@@ -88,7 +108,16 @@ namespace RBVIV.UnityComplianceAuditor.Editor
             AuditRenderPipelineAsset();
             AuditTextures();
             AuditPrefabsForMissingScripts();
-            _lastExportSummary = $"Audit complete: {_findings.Count} actionable findings across project.";
+            if (string.IsNullOrWhiteSpace(_paidLicenseOrApiKey) && _findings.Count > FreePreviewAssetLimit)
+            {
+                int hiddenCount = _findings.Count - FreePreviewAssetLimit;
+                _findings.RemoveRange(FreePreviewAssetLimit, hiddenCount);
+                _lastExportSummary = $"Free preview capped at {FreePreviewAssetLimit} findings ({hiddenCount} additional project findings gated). Connect an Apify PPE or x402 key above for full-project batch export.";
+            }
+            else
+            {
+                _lastExportSummary = $"Audit complete: {_findings.Count} actionable findings across project.";
+            }
             return _findings;
         }
 
