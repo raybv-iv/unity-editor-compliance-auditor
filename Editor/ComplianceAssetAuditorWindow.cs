@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------------
 // RBVIV Systems — Unity Asset Store (70% Flat Net) Editor Extension
-// Contact: ops@rbviv-x402.workers.dev | https://github.com/raybv-iv
+// Contact: 290066404+raybv-iv@users.noreply.github.com | https://github.com/raybv-iv
 // Targets: Unity 2022.3 LTS & Unity 6 (6000.0+) URP / HDRP Build Hygiene
 // -----------------------------------------------------------------------------
 
